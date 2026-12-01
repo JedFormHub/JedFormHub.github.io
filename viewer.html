@@ -2089,7 +2089,9 @@ function getRecommendation(runner, allRunners, raceOverride, meetingOverride) {
     // BM66-72 specific gap — persistent drain Jul/Aug; require 3 minimum at metro
     const bm6672Match = ((currentRace && (currentRace.name || currentRace.raceName || '')) || '').toUpperCase().match(/BM(6[6-9]|7[0-2])/);
     const BM6672_GAP = bm6672Match ? 3 : 0;
-    minGap = Math.max(WEDNESDAY_GAP, BM6672_GAP);
+    // Doomben gap 3 from Dec 2026 — Nov: 22 bets, 4W / 12P, -$61.50
+    const DOOMBEN_GAP = venueLower.includes('doomben') ? 3 : 0;
+    minGap = Math.max(WEDNESDAY_GAP, BM6672_GAP, DOOMBEN_GAP);
   } else if (isProvincial) {
     minGap = 3; // provincial — require clear standout, field quality inconsistent
   } else if (prizeMoney >= 50000) {
