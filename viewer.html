@@ -701,6 +701,7 @@ const PROVINCIAL_TRACKS = [
   'hawkesbury', 'kembla grange', 'newcastle', 'gosford',
   // VIC provincial
   'geelong', 'ballarat', 'bendigo', 'seymour',
+  'pakenham', // added Dec 2026 — gap 3, monitor over summer turf series
   // QLD provincial
   'sunshine coast', 'gold coast', 'ipswich', 'toowoomba',
   // SA provincial
@@ -749,7 +750,7 @@ function isProvincialTrack(venueName) {
 
 // Detect synthetic/all-weather track from venue name
 const SYNTHETIC_TRACKS = [
-  'pakenham', 'ballarat synthetic', 'ballarat racing', 'sunshine coast synthetic',
+  'pakenham synthetic', 'ballarat synthetic', 'ballarat racing', 'sunshine coast synthetic',
   'cranbourne synthetic', 'geelong synthetic', 'moonee valley synthetic',
   'doomben synthetic', 'gold coast synthetic',
 ];
@@ -759,8 +760,7 @@ function isSyntheticTrack(venueName, trackSurface) {
   const v = (venueName || '').toLowerCase();
   // explicit "synthetic" keyword in venue name
   if (v.includes('synthetic')) return true;
-  // Pakenham is always synthetic (all-weather only)
-  if (v.includes('pakenham')) return true;
+  // Pakenham: turf (Tynong) in spring/summer, synthetic only when PF names it 'Pakenham Synthetic' or surface says so
   return SYNTHETIC_TRACKS.some(function(t) { return v.includes(t); });
 }
 
